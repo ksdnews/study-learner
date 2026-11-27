@@ -1,5 +1,5 @@
 /* 공부 학습기 웹 — 인터넷이 없어도 열리게 (앱 파일 보관) */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const CORE = [
   './', 'index.html', 'app.css', 'icons.css', 'manifest.webmanifest',
   'js/db.js', 'js/model.js', 'js/ui.js', 'js/board.js', 'js/pdfwork.js', 'js/backup.js', 'js/quiz.js', 'js/app.js',

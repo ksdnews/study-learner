@@ -193,7 +193,7 @@ class QuizSession {
           class: 'choice' + (a.text === v ? ' on' : '') + (locked && String(q.answer).split('|').includes(v) ? ' key' : ''),
           disabled: locked,
           onclick: () => { a.text = a.text === v ? '' : v; this.renderBody(); this.renderProgress(); this.renderFoot(); },
-        }, circled(Number(v)))));
+        }, v)));
     } else {
       const field = h('input', { class: 'input answer-input', value: a.text, placeholder: '답을 적어요', disabled: locked, autocomplete: 'off', autocapitalize: 'off' });
       field.addEventListener('input', () => { a.text = field.value; this.renderProgress(); this.renderFoot(); });
