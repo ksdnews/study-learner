@@ -1,8 +1,9 @@
 /* 공부 학습기 웹 — 인터넷이 없어도 열리게 (앱 파일 보관) */
-const VERSION = 'v1.0.1';
+const VERSION = 'v1.0.2';
 const CORE = [
   './', 'index.html', 'app.css', 'icons.css', 'manifest.webmanifest',
   'js/db.js', 'js/model.js', 'js/ui.js', 'js/board.js', 'js/pdfwork.js', 'js/backup.js', 'js/quiz.js', 'js/app.js',
+  'app.css?v=1.0.2', 'icons.css?v=1.0.2',
   'lib/pdfjs/pdf.min.js', 'lib/pdfjs/pdf.worker.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
@@ -29,7 +30,7 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  e.respondWith(fetch(e.request).then(res => {
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => {
     const copy = res.clone();
     caches.open(VERSION).then(c => c.put(e.request, copy));
     return res;

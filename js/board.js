@@ -126,7 +126,7 @@ class Board {
     document.addEventListener('pointerdown', this.closeShapeMenu);
     this.toolButtons.splice(3, 0, shapeWrap);
     this.gridBtn = h('button', { class: 'tool small', title: '모눈 배경', onclick: () => { PenPrefs.grid = !PenPrefs.grid; this.drawGrid(); this.refreshUI(); } }, h('span', { class: 'ico grid-ico' }));
-    this.fingerBtn = h('button', { class: 'tool small', title: '손가락으로도 그리기', onclick: () => this.toggleFinger() }, h('span', { class: 'ico finger-ico' }));
+    this.fingerBtn = h('button', { class: 'tool text-btn', title: '손가락으로 그릴지 정하기', onclick: () => this.toggleFinger() }, '');
     this.zoomBtn = h('button', { class: 'tool small zoom-btn', title: '원래 크기로', onclick: () => this.resetView() }, '100%');
     this.undoBtn = h('button', { class: 'tool small', title: '되돌리기', onclick: () => this.undo() }, h('span', { class: 'ico undo-ico' }));
     this.clearBtn = h('button', { class: 'tool small danger', title: '모두 지우기', onclick: () => this.clear() }, h('span', { class: 'ico trash-ico' }));
@@ -160,6 +160,7 @@ class Board {
     this.shapeMenu.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.shape === this.tool));
     this.gridBtn.classList.toggle('on', PenPrefs.grid);
     this.fingerBtn.classList.toggle('on', PenPrefs.fingerDraws());
+    this.fingerBtn.textContent = PenPrefs.fingerDraws() ? '손가락 그리기 켬' : '손가락 그리기 끔';
     this.undoBtn.disabled = this.actions.length === 0;
     const v = this.view;
     this.zoomBtn.style.display = v && (Math.abs(v.s - 1) > 0.02 || Math.abs(v.x) > 2 || Math.abs(v.y) > 2) ? '' : 'none';
